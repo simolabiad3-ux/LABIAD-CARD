@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
 
-<title>labiad mohammed | Digital Business Card</title>
+<title>Simo Labiad | Digital Business Card</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
@@ -378,8 +378,8 @@ footer p {
 <section class="profile">
 
     <div class="profile-image">
-        <img id="profilePhoto" src="simo.jpg" alt="Simo Labiad" onerror="this.hidden=true; document.getElementById(\'initials\').style.display=\'flex\';">
-        <div class="initials" id="initials" style="display:none">SL</div>
+        <img id="profilePhoto" src="./simo.jpg?v=2" alt="Simo Labiad">
+        <div class="initials" id="initials" hidden>SL</div>
     </div>
 
     <div class="photo-upload">
@@ -596,6 +596,11 @@ footer p {
 const photoInput = document.getElementById("photoInput");
 const profilePhoto = document.getElementById("profilePhoto");
 const initials = document.getElementById("initials");
+
+profilePhoto.addEventListener("error", function() {
+    profilePhoto.hidden = true;
+    initials.hidden = false;
+});
 
 function showPhoto(data) {
     profilePhoto.src = data;
